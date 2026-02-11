@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Will you be my Valentine?</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --accent: #ff4d7d;
+        --accent-hover: #ff1f68;
+        --glass: rgba(255, 255, 255, 0.85);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffeef6;
+        font-family: "Quicksand", sans-serif;
+        overflow: hidden;
+        touch-action: none;
+      }
+
+      /* Floating background hearts */
+      .bg-heart {
+        position: absolute;
+        color: rgba(255, 77, 125, 0.15);
+        user-select: none;
+        pointer-events: none;
+        animation: float 6s infinite linear;
+        z-index: 0;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(110vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .card {
+        position: relative;
+        z-index: 10;
+        width: min(500px, 92vw);
+        padding: 40px 25px;
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 32px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(255, 77, 125, 0.15);
+      }
+
+      .art-circle {
+        background: white;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(26px, 6vw, 40px);
+        color: #4a1a2c;
+        margin: 0 0 10px;
+      }
+
+      .button-zone {
+        position: relative;
+        width: 100%;
+        height: 200px; /* Space for the button to run around */
+        margin-top: 20px;
+      }
+
+      button {
+        position: absolute;
+        top: 50%;
+        padding: 14px 28px;
+        font-size: 18px;
+        font-weight: 700;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        font-family: "Quicksand", sans-serif;
+        transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+      }
+
+      #yesBtn {
+        left: 10%;
+        transform: translateY(-50%);
+        background: var(--accent);
+        color: white;
+        box-shadow: 0 8px 15px rgba(255, 77, 125, 0.3);
+        z-index: 100;
+      }
+
+      #noBtn {
+        left: 60%;
+        transform: translateY(-50%);
+        background: #f3f4f6;
+        color: #6b7280;
+        white-space: nowrap;
+      }
+
+      .result {
+        display: none;
+        animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .result h2 {
+        font-family: "Dancing Script", cursive;
+        font-size: 50px;
+        color: var(--accent);
+        margin: 10px 0;
+      }
+
+      .fireworks {
+        width: 100%;
+        max-width: 300px;
+        border-radius: 20px;
+      }
+
+      @keyframes pop {
+        0% {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div id="contentWrapper">
+        <div class="art-circle">
+          <svg
+            width="80"
+            height="80"
+            viewBox="0 0 100 100"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="50" cy="55" r="35" fill="#fecaca" />
+            <path d="M25 35 L15 10 L40 25 Z" fill="#fecaca" />
+            <path d="M75 35 L85 10 L60 25 Z" fill="#fecaca" />
+            <circle cx="40" cy="50" r="3" fill="#4a1a2c" />
+            <circle cx="60" cy="50" r="3" fill="#4a1a2c" />
+            <path
+              d="M45 60 Q50 65 55 60"
+              stroke="#4a1a2c"
+              fill="none"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <h1>Ibijoks, will you be my<br />Halal Valentine?</h1>
+
+        <div class="button-zone" id="zone">
+          <button id="yesBtn">Yes ❤️</button>
+          <button id="noBtn">No</button>
+        </div>
+      </div>
+
+      <div class="result" id="result">
+        <h2>Sabi babe! 🎉</h2>
+
+        <img
+          class="fireworks"
+          src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpuaG93bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/26ufdipQqU2lhNA4g/giphy.gif"
+        />
+      </div>
+    </main>
+
+    <script>
+      const zone = document.getElementById("zone");
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const result = document.getElementById("result");
+      const contentWrapper = document.getElementById("contentWrapper");
+
+      // Background floating hearts
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("bg-heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+      setInterval(createHeart, 500);
+
+      // Growing logic
+      let yesScale = 1;
+      function growYes() {
+        yesScale = Math.min(2.5, yesScale + 0.15);
+        yesBtn.style.transform = `translateY(-50%) scale(${yesScale})`;
+      }
+
+      // Run away logic
+      function moveNo(px, py) {
+        const z = zone.getBoundingClientRect();
+        const b = noBtn.getBoundingClientRect();
+
+        // Calculate new random position within the zone
+        const newLeft = Math.random() * (z.width - b.width);
+        const newTop = Math.random() * (z.height - b.height);
+
+        noBtn.style.left = newLeft + "px";
+        noBtn.style.top = newTop + "px";
+        noBtn.style.transform = "none";
+
+        growYes();
+      }
+
+      // Mouse/Touch triggers
+      zone.addEventListener("pointermove", (e) => {
+        const b = noBtn.getBoundingClientRect();
+        const distance = Math.hypot(
+          b.left + b.width / 2 - e.clientX,
+          b.top + b.height / 2 - e.clientY,
+        );
+        if (distance < 100) moveNo();
+      });
+
+      // Success
+      yesBtn.addEventListener("click", () => {
+        contentWrapper.style.display = "none";
+        result.style.display = "block";
+        confetti({
+          particleCount: 150,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ["#ff4d7d", "#ffffff"],
+        });
+      });
+    </script>
+  </body>
+</html>
